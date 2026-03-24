@@ -1,1 +1,1 @@
-@AGENTS.md
+- **Current Milestone**: Phase 5 (Polish) ONLY. Focus on Metadata, Accessibility, and Responsive Layouts.

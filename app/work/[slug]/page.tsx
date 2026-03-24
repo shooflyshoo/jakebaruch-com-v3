@@ -1,0 +1,83 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { client } from '@/sanity/lib/client'
+import { urlFor } from '@/sanity/lib/image'
+import { projectBySlugQuery, workProjectsByTierQuery } from '@/sanity/lib/queries'
+import ProjectHero from '@/components/work/ProjectHero'
+import ProjectContent from '@/components/work/ProjectContent'
+import ProjectGallery from '@/components/work/ProjectGallery'
+import ProjectNav from '@/components/work/ProjectNav'
+
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const project = await client.fetch(projectBySlugQuery, { slug })
+  if (!project) return { title: 'Project Not Found' }
+
+  const description = project.tagline || `${project.title} by Jake Baruch`
+  const ogImage = project.thumbnail?.asset
+    ? urlFor(project.thumbnail).width(1200).height(630).auto('format').url()
+    : undefined
+
+  return {
+    title: project.title,
+    description,
+    openGraph: {
+      title: `${project.title} — Jake Baruch`,
+      description,
+      type: 'article',
+      ...(ogImage && { images: [{ url: ogImage, width: 1200, height: 630 }] }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} — Jake Baruch`,
+      description,
+      ...(ogImage && { images: [ogImage] }),
+    },
+  }
+}
+
+export async function generateStaticParams() {
+  const projects = await client.fetch(workProjectsByTierQuery)
+  return projects.map((p: { slug: { current: string } }) => ({
+    slug: p.slug.current,
+  }))
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params
+  const project = await client.fetch(projectBySlugQuery, { slug })
+
+  if (!project) notFound()
+
+  return (
+    <article className="pt-0">
+      <ProjectHero
+        heroVideoUrl={project.heroVideoUrl}
+        heroVideo={project.heroVideo}
+        heroImage={project.heroImage}
+        title={project.title}
+      />
+      <ProjectContent
+        title={project.title}
+        client={project.client}
+        role={project.role}
+        year={project.year}
+        tagline={project.tagline}
+        description={project.description}
+        categories={project.categories}
+        externalLinks={project.externalLinks}
+        externalUrl={project.externalUrl}
+        credits={project.credits}
+      />
+      <ProjectGallery items={project.gallery} />
+      <ProjectNav
+        prevProject={project.prevProject}
+        nextProject={project.nextProject}
+      />
+    </article>
+  )
+}
