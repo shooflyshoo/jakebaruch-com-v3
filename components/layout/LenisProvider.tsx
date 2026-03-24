@@ -31,38 +31,61 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
     lenisRef.current = lenis
 
-    // Sync Lenis scroll position with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
 
-    // Drive Lenis from GSAP's ticker for frame-perfect sync
     const tickerCallback = (time: number) => {
       lenis.raf(time * 1000)
     }
     gsap.ticker.add(tickerCallback)
     gsap.ticker.lagSmoothing(0)
 
+    // Watch for content height changes (images loading, dynamic content)
+    // so Lenis always knows the true scrollable distance
+    let lastHeight = 0
+    const resizeObserver = new ResizeObserver(() => {
+      const height = document.documentElement.scrollHeight
+      if (height !== lastHeight) {
+        lastHeight = height
+        lenis.resize()
+        ScrollTrigger.refresh()
+      }
+    })
+    resizeObserver.observe(document.body)
+
     return () => {
+      resizeObserver.disconnect()
       gsap.ticker.remove(tickerCallback)
       lenis.destroy()
       lenisRef.current = null
     }
   }, [])
 
-  // Recalculate scroll height on every route change
+  // Scroll to top + recalculate on route change
   useEffect(() => {
     const lenis = lenisRef.current
     if (!lenis) return
 
-    // Scroll to top on navigation
     lenis.scrollTo(0, { immediate: true })
 
-    // Wait for new page content to render, then recalculate
-    const raf = requestAnimationFrame(() => {
+    // Multiple recalculations to catch deferred image loads
+    const t1 = requestAnimationFrame(() => {
       lenis.resize()
       ScrollTrigger.refresh()
     })
+    const t2 = setTimeout(() => {
+      lenis.resize()
+      ScrollTrigger.refresh()
+    }, 500)
+    const t3 = setTimeout(() => {
+      lenis.resize()
+      ScrollTrigger.refresh()
+    }, 1500)
 
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(t1)
+      clearTimeout(t2)
+      clearTimeout(t3)
+    }
   }, [pathname])
 
   return <>{children}</>
