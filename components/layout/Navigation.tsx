@@ -8,15 +8,23 @@ const NAV_ITEMS = [
 
 export default function Navigation() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Gradient scrim for contrast over full-bleed hero media */}
+      <div
+        className="pointer-events-none absolute inset-0 h-24"
+        style={{
+          background: 'linear-gradient(to bottom, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0) 100%)',
+        }}
+        aria-hidden="true"
+      />
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-10"
+        className="relative mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-10"
       >
         <Link
           href="/"
           aria-label="Jake Baruch — Home"
-          className="font-display text-lg tracking-tight text-text-primary focus-visible:outline-accent"
+          className="font-display text-lg tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
         >
           JB
         </Link>
@@ -25,7 +33,7 @@ export default function Navigation() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="font-body text-sm uppercase tracking-widest text-text-primary transition-colors hover:text-accent"
+                className="font-body text-sm uppercase tracking-widest text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] transition-colors hover:text-accent"
               >
                 {item.label}
               </Link>

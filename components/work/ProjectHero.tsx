@@ -9,15 +9,19 @@ interface ProjectHeroProps {
 }
 
 /**
- * Ensure Vimeo embed URLs have autoplay=1 and muted=1 so the video
- * actually plays on load (browsers block unmuted autoplay).
+ * Prepare Vimeo embed URLs for inline playback.
+ * - autoplay=1 so it starts immediately
+ * - muted=0 to request sound (browser may override on first visit)
+ * - autopause=0 so scrolling doesn't pause it
  */
-function ensureAutoplay(url: string): string {
+function prepareVimeoUrl(url: string): string {
   if (!url.includes('player.vimeo.com')) return url
   const u = new URL(url)
   if (!u.searchParams.has('autoplay')) u.searchParams.set('autoplay', '1')
-  if (!u.searchParams.has('muted')) u.searchParams.set('muted', '1')
   if (!u.searchParams.has('autopause')) u.searchParams.set('autopause', '0')
+  // Don't force muted — let the browser decide; Vimeo shows its own
+  // play button gracefully if unmuted autoplay is blocked
+  if (!u.searchParams.has('muted')) u.searchParams.set('muted', '0')
   return u.toString()
 }
 
@@ -29,7 +33,7 @@ export default function ProjectHero({
 }: ProjectHeroProps) {
   // Priority: heroVideoUrl > heroVideo > heroImage
   if (heroVideoUrl) {
-    const src = ensureAutoplay(heroVideoUrl)
+    const src = prepareVimeoUrl(heroVideoUrl)
     return (
       <section className="relative aspect-video w-full bg-bg-elevated">
         <iframe
