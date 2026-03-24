@@ -15,6 +15,7 @@ interface Project {
   client?: string
   year?: string
   thumbnail?: { asset: { _ref: string } }
+  heroVideoFileUrl?: string
   tier: number
   categories?: Array<{ _id: string; title: string; slug: { current: string } }>
 }
@@ -147,6 +148,7 @@ export default function FilterableGrid({ projects, categories }: FilterableGridP
               thumbnail={project.thumbnail}
               categories={project.categories}
               tier={project.tier}
+              heroVideoFileUrl={project.heroVideoFileUrl}
             />
           </div>
         ))}

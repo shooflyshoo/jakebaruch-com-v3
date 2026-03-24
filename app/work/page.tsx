@@ -19,6 +19,7 @@ interface Project {
   year?: string
   tagline?: string
   thumbnail?: { asset: { _ref: string } }
+  heroVideoFileUrl?: string
   tier: number
   sortOrder?: number
   categories?: Array<{ _id: string; title: string; slug: { current: string } }>
@@ -70,6 +71,7 @@ export default async function WorkPage() {
                       thumbnail={project.thumbnail}
                       categories={project.categories}
                       tier={project.tier}
+                      heroVideoFileUrl={project.heroVideoFileUrl}
                     />
                   ))}
                 </div>

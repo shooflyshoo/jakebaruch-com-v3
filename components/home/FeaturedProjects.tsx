@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { urlFor } from '@/sanity/lib/image'
 import { EASE, DURATION, prefersReducedMotion } from '@/lib/animations'
+import VideoPreviewCard from '@/components/work/VideoPreviewCard'
 
 interface Project {
   _id: string
@@ -17,6 +18,7 @@ interface Project {
   tagline?: string
   thumbnail?: { asset: { _ref: string } }
   heroImage?: { asset: { _ref: string } }
+  heroVideoFileUrl?: string
   categories?: Array<{ _id: string; title: string }>
 }
 
@@ -65,20 +67,22 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
               data-cursor="project"
             >
               <article>
-                {image?.asset && (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-bg-elevated">
-                    <Image
-                      src={urlFor(image).width(1200).auto('format').url()}
-                      alt={project.title}
-                      fill
-                      sizes={isLarge ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
-                {!image?.asset && (
-                  <div className="aspect-[16/10] rounded-sm bg-bg-elevated" />
-                )}
+                <VideoPreviewCard videoFileUrl={project.heroVideoFileUrl}>
+                  {image?.asset && (
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-bg-elevated">
+                      <Image
+                        src={urlFor(image).width(1200).auto('format').url()}
+                        alt={project.title}
+                        fill
+                        sizes={isLarge ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  {!image?.asset && (
+                    <div className="aspect-[16/10] rounded-sm bg-bg-elevated" />
+                  )}
+                </VideoPreviewCard>
                 <div className="mt-4">
                   <h3 className="font-display text-[length:var(--text-lg)] text-text-primary group-hover:text-accent transition-colors">
                     {project.title}

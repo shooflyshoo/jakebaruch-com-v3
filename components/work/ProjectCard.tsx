@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
+import VideoPreviewCard from './VideoPreviewCard'
 
 interface ProjectCardProps {
   title: string
@@ -10,6 +11,8 @@ interface ProjectCardProps {
   thumbnail?: { asset: { _ref: string } }
   categories?: Array<{ title: string }>
   tier: number
+  /** Sanity CDN video URL for hover preview */
+  heroVideoFileUrl?: string
 }
 
 export default function ProjectCard({
@@ -20,6 +23,7 @@ export default function ProjectCard({
   thumbnail,
   categories,
   tier,
+  heroVideoFileUrl,
 }: ProjectCardProps) {
   const isLarge = tier === 1
   const aspect = isLarge ? 'aspect-[16/10]' : 'aspect-[4/3]'
@@ -27,19 +31,21 @@ export default function ProjectCard({
   return (
     <Link href={`/work/${slug}`} className="group block" data-cursor="project">
       <article>
-        {thumbnail?.asset ? (
-          <div className={`relative ${aspect} overflow-hidden rounded-sm bg-bg-elevated`}>
-            <Image
-              src={urlFor(thumbnail).width(isLarge ? 1200 : 800).auto('format').url()}
-              alt={title}
-              fill
-              sizes={isLarge ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-        ) : (
-          <div className={`${aspect} rounded-sm bg-bg-elevated`} />
-        )}
+        <VideoPreviewCard videoFileUrl={heroVideoFileUrl}>
+          {thumbnail?.asset ? (
+            <div className={`relative ${aspect} overflow-hidden rounded-sm bg-bg-elevated`}>
+              <Image
+                src={urlFor(thumbnail).width(isLarge ? 1200 : 800).auto('format').url()}
+                alt={title}
+                fill
+                sizes={isLarge ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <div className={`${aspect} rounded-sm bg-bg-elevated`} />
+          )}
+        </VideoPreviewCard>
         <div className="mt-3">
           <h3 className="font-display text-[length:var(--text-base)] text-text-primary transition-colors group-hover:text-accent">
             {title}
