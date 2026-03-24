@@ -6,15 +6,6 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: '/resume',
-        destination: '/about',
-        permanent: true,
-      },
-    ]
-  },
 }
 
 export default nextConfig

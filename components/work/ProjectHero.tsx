@@ -23,7 +23,9 @@ export default function ProjectHero({
           title={title}
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
-          className="absolute inset-0 h-full w-full"
+          frameBorder="0"
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 h-full w-full border-0"
         />
       </section>
     )
