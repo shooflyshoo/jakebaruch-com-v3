@@ -58,16 +58,15 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
             )
           }
 
-          // Uploaded video files — contained, tasteful scale
+          // Uploaded video files — contained, click-to-play
           if (item.mediaType === 'video' && item.video?.asset?.url) {
             return (
               <figure key={i}>
                 <div className="relative overflow-hidden rounded-sm bg-bg-elevated shadow-md shadow-black/20">
                   <video
                     src={item.video.asset.url}
-                    autoPlay
-                    muted
-                    loop
+                    controls
+                    preload="metadata"
                     playsInline
                     className="w-full h-auto"
                   />
