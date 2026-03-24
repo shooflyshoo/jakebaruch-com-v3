@@ -8,6 +8,19 @@ interface ProjectHeroProps {
   title: string
 }
 
+/**
+ * Ensure Vimeo embed URLs have autoplay=1 and muted=1 so the video
+ * actually plays on load (browsers block unmuted autoplay).
+ */
+function ensureAutoplay(url: string): string {
+  if (!url.includes('player.vimeo.com')) return url
+  const u = new URL(url)
+  if (!u.searchParams.has('autoplay')) u.searchParams.set('autoplay', '1')
+  if (!u.searchParams.has('muted')) u.searchParams.set('muted', '1')
+  if (!u.searchParams.has('autopause')) u.searchParams.set('autopause', '0')
+  return u.toString()
+}
+
 export default function ProjectHero({
   heroVideoUrl,
   heroVideo,
@@ -16,15 +29,15 @@ export default function ProjectHero({
 }: ProjectHeroProps) {
   // Priority: heroVideoUrl > heroVideo > heroImage
   if (heroVideoUrl) {
+    const src = ensureAutoplay(heroVideoUrl)
     return (
       <section className="relative aspect-video w-full bg-bg-elevated">
         <iframe
-          src={heroVideoUrl}
+          src={src}
           title={title}
-          allow="autoplay; fullscreen; picture-in-picture"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
           allowFullScreen
           frameBorder="0"
-          referrerPolicy="strict-origin-when-cross-origin"
           className="absolute inset-0 h-full w-full border-0"
         />
       </section>
