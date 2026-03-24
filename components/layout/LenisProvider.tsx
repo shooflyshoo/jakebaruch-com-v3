@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
@@ -14,7 +15,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText, Flip, Observer)
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null)
+  const pathname = usePathname()
 
+  // Initialize Lenis once
   useEffect(() => {
     if (prefersReducedMotion()) return
 
@@ -44,6 +47,23 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       lenisRef.current = null
     }
   }, [])
+
+  // Recalculate scroll height on every route change
+  useEffect(() => {
+    const lenis = lenisRef.current
+    if (!lenis) return
+
+    // Scroll to top on navigation
+    lenis.scrollTo(0, { immediate: true })
+
+    // Wait for new page content to render, then recalculate
+    const raf = requestAnimationFrame(() => {
+      lenis.resize()
+      ScrollTrigger.refresh()
+    })
+
+    return () => cancelAnimationFrame(raf)
+  }, [pathname])
 
   return <>{children}</>
 }
