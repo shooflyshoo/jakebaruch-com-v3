@@ -1,5 +1,6 @@
 import { urlFor } from '@/sanity/lib/image'
 import ParallaxImage from '@/components/shared/ParallaxImage'
+import VimeoEmbed from '@/components/shared/VimeoEmbed'
 
 interface ProjectHeroProps {
   heroVideoUrl?: string
@@ -10,17 +11,12 @@ interface ProjectHeroProps {
 
 /**
  * Prepare Vimeo embed URLs for inline playback.
- * - autoplay=1 so it starts immediately
- * - muted=0 to request sound (browser may override on first visit)
- * - autopause=0 so scrolling doesn't pause it
  */
 function prepareVimeoUrl(url: string): string {
   if (!url.includes('player.vimeo.com')) return url
   const u = new URL(url)
   if (!u.searchParams.has('autoplay')) u.searchParams.set('autoplay', '1')
   if (!u.searchParams.has('autopause')) u.searchParams.set('autopause', '0')
-  // Don't force muted — let the browser decide; Vimeo shows its own
-  // play button gracefully if unmuted autoplay is blocked
   if (!u.searchParams.has('muted')) u.searchParams.set('muted', '0')
   return u.toString()
 }
@@ -36,14 +32,7 @@ export default function ProjectHero({
     const src = prepareVimeoUrl(heroVideoUrl)
     return (
       <section className="relative aspect-video w-full bg-bg-elevated">
-        <iframe
-          src={src}
-          title={title}
-          allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-          allowFullScreen
-          frameBorder="0"
-          className="absolute inset-0 h-full w-full border-0"
-        />
+        <VimeoEmbed src={src} title={title} />
       </section>
     )
   }
@@ -78,7 +67,6 @@ export default function ProjectHero({
     )
   }
 
-  // No hero media — render a minimal header
   return (
     <section className="h-48 bg-bg-elevated" />
   )

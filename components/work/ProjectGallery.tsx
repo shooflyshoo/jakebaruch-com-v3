@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
+import VimeoEmbed from '@/components/shared/VimeoEmbed'
 
 interface GalleryItem {
   mediaType?: string
@@ -13,7 +14,6 @@ interface GalleryItem {
 export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
   if (!items || items.length === 0) return null
 
-  // If all items are videos, use single-column for full-width playback
   const allVideos = items.every((item) => item.mediaType === 'video')
   const gridClass = allVideos
     ? 'grid grid-cols-1 gap-[clamp(16px,2vw,32px)]'
@@ -27,13 +27,9 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
             return (
               <figure key={i}>
                 <div className="relative aspect-video overflow-hidden rounded-sm bg-bg-elevated">
-                  <iframe
+                  <VimeoEmbed
                     src={item.videoUrl}
                     title={item.alt || `Gallery video ${i + 1}`}
-                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-                    allowFullScreen
-                    frameBorder="0"
-                    className="absolute inset-0 h-full w-full border-0"
                   />
                 </div>
                 {item.caption && (
