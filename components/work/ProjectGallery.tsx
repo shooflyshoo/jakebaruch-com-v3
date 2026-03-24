@@ -14,15 +14,32 @@ interface GalleryItem {
 export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
   if (!items || items.length === 0) return null
 
-  const allVideos = items.every((item) => item.mediaType === 'video')
-  const gridClass = allVideos
-    ? 'grid grid-cols-1 gap-[clamp(16px,2vw,32px)]'
-    : 'grid grid-cols-1 gap-[clamp(16px,2vw,32px)] sm:grid-cols-2'
+  // Classify items
+  const hasVimeo = items.some((item) => item.mediaType === 'video' && item.videoUrl)
+  const allUploadedVideo = items.every((item) => item.mediaType === 'video' && item.video?.asset?.url)
+  const allVimeo = items.every((item) => item.mediaType === 'video' && item.videoUrl)
+
+  // Layout logic:
+  // - All Vimeo embeds: single column, full width (high-quality video)
+  // - All uploaded videos (SWF conversions): contained grid, smaller scale
+  // - Mixed or images: responsive 2-column grid
+  let gridClass: string
+  if (allVimeo) {
+    gridClass = 'grid grid-cols-1 gap-[clamp(16px,2vw,32px)]'
+  } else if (allUploadedVideo) {
+    // Multiple small banner animations — show in a neat grid
+    gridClass = items.length >= 3
+      ? 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto'
+      : 'grid grid-cols-1 gap-6 sm:grid-cols-2 max-w-3xl mx-auto'
+  } else {
+    gridClass = 'grid grid-cols-1 gap-[clamp(16px,2vw,32px)] sm:grid-cols-2'
+  }
 
   return (
     <section className="mx-auto max-w-[1440px] px-6 pb-[clamp(48px,6vh,96px)] md:px-10">
       <div className={gridClass}>
         {items.map((item, i) => {
+          // Vimeo embeds — full width, professional video
           if (item.mediaType === 'video' && item.videoUrl) {
             return (
               <figure key={i}>
@@ -41,10 +58,11 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
             )
           }
 
+          // Uploaded video files — contained, tasteful scale
           if (item.mediaType === 'video' && item.video?.asset?.url) {
             return (
-              <figure key={i} className="mx-auto max-w-lg">
-                <div className="relative overflow-hidden rounded-sm bg-bg-elevated">
+              <figure key={i}>
+                <div className="relative overflow-hidden rounded-sm bg-bg-elevated shadow-md shadow-black/20">
                   <video
                     src={item.video.asset.url}
                     autoPlay
@@ -63,6 +81,7 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
             )
           }
 
+          // Images
           if (item.image?.asset) {
             return (
               <figure key={i}>
