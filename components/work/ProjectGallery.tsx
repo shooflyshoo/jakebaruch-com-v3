@@ -43,17 +43,19 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
 
           if (item.mediaType === 'video' && item.video?.asset?.url) {
             return (
-              <figure key={i}>
-                <div className="relative aspect-video overflow-hidden rounded-sm bg-bg-elevated">
+              <figure key={i} className="mx-auto max-w-lg">
+                <div className="relative overflow-hidden rounded-sm bg-bg-elevated">
                   <video
                     src={item.video.asset.url}
-                    controls
+                    autoPlay
+                    muted
+                    loop
                     playsInline
-                    className="h-full w-full object-cover"
+                    className="w-full h-auto"
                   />
                 </div>
                 {item.caption && (
-                  <figcaption className="mt-2 font-body text-[length:var(--text-xs)] text-text-tertiary">
+                  <figcaption className="mt-2 text-center font-body text-[length:var(--text-xs)] text-text-tertiary">
                     {item.caption}
                   </figcaption>
                 )}
