@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
 import ParallaxImage from '@/components/shared/ParallaxImage'
 import VimeoEmbed from '@/components/shared/VimeoEmbed'
@@ -53,16 +54,22 @@ export default function ProjectHero({
   }
 
   if (heroImage?.asset) {
+    // Render image contained within a padded section — no aggressive cropping.
+    // Uses object-contain so banners, logos, and non-cinematic images
+    // display at their natural proportions with the dark bg visible around them.
     return (
-      <section className="relative aspect-[16/9] w-full bg-bg-elevated">
-        <ParallaxImage
-          src={urlFor(heroImage).width(1920).auto('format').url()}
-          alt={title}
-          sizes="100vw"
-          priority
-          className="absolute inset-0"
-          intensity={40}
-        />
+      <section className="flex w-full items-center justify-center bg-bg-elevated py-12 md:py-20">
+        <div className="relative mx-auto w-full max-w-5xl px-6 md:px-10">
+          <Image
+            src={urlFor(heroImage).width(1600).auto('format').url()}
+            alt={title}
+            width={1600}
+            height={900}
+            priority
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="h-auto w-full rounded-sm object-contain"
+          />
+        </div>
       </section>
     )
   }
