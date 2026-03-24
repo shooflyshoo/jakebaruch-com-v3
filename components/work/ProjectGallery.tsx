@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
 import VimeoEmbed from '@/components/shared/VimeoEmbed'
+import GalleryVideo from '@/components/work/GalleryVideo'
 
 interface GalleryItem {
   mediaType?: string
@@ -58,25 +59,14 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
             )
           }
 
-          // Uploaded video files — contained, click-to-play
+          // Uploaded video files — smart playback based on duration
           if (item.mediaType === 'video' && item.video?.asset?.url) {
             return (
-              <figure key={i}>
-                <div className="relative overflow-hidden rounded-sm bg-bg-elevated shadow-md shadow-black/20">
-                  <video
-                    src={item.video.asset.url}
-                    controls
-                    preload="metadata"
-                    playsInline
-                    className="w-full h-auto"
-                  />
-                </div>
-                {item.caption && (
-                  <figcaption className="mt-2 text-center font-body text-[length:var(--text-xs)] text-text-tertiary">
-                    {item.caption}
-                  </figcaption>
-                )}
-              </figure>
+              <GalleryVideo
+                key={i}
+                src={item.video.asset.url}
+                caption={item.caption}
+              />
             )
           }
 
