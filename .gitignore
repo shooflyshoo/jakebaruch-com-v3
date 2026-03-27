@@ -39,6 +39,15 @@ yarn-error.log*
 # canonical content (one-time migration source)
 /content/
 
+# legacy Cargo migration data
+/OLD TEMP/
+
+# downloaded source videos
+/Downloaded Vimeo Videos/
+
+# claude code
+/.claude/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
