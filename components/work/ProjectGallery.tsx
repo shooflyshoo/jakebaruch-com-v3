@@ -61,11 +61,15 @@ export default function ProjectGallery({ items }: { items?: GalleryItem[] }) {
 
           // Uploaded video files — smart playback based on duration
           if (item.mediaType === 'video' && item.video?.asset?.url) {
+            const posterUrl = item.image?.asset
+              ? urlFor(item.image).width(900).auto('format').url()
+              : undefined
             return (
               <GalleryVideo
                 key={i}
                 src={item.video.asset.url}
                 caption={item.caption}
+                poster={posterUrl}
               />
             )
           }

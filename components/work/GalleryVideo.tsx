@@ -5,6 +5,7 @@ import { useRef, useState, useCallback } from 'react'
 interface GalleryVideoProps {
   src: string
   caption?: string
+  poster?: string
 }
 
 /**
@@ -13,7 +14,7 @@ interface GalleryVideoProps {
  * - Longer videos (like AlwaysProud shorts): click-to-play with controls
  * Detects duration on metadata load.
  */
-export default function GalleryVideo({ src, caption }: GalleryVideoProps) {
+export default function GalleryVideo({ src, caption, poster }: GalleryVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isShort, setIsShort] = useState<boolean | null>(null)
 
@@ -35,6 +36,7 @@ export default function GalleryVideo({ src, caption }: GalleryVideoProps) {
         <video
           ref={videoRef}
           src={src}
+          poster={poster}
           controls={isShort === false}
           playsInline
           preload="metadata"
