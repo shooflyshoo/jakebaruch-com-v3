@@ -9,6 +9,10 @@ import ClientList from '@/components/about/ClientList'
 export const metadata: Metadata = {
   title: 'About',
   description: 'Senior Creative Producer with ~15 years of experience across OpenAI, Apple, Twitter, Chime, Yahoo, and more.',
+  openGraph: {
+    title: 'About — Jake Baruch',
+    description: 'Senior Creative Producer with ~15 years of experience across OpenAI, Apple, Twitter, Chime, Yahoo, and more.',
+  },
 }
 
 export default async function AboutPage() {

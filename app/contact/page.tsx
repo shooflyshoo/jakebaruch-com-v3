@@ -8,6 +8,10 @@ import ScrollReveal from '@/components/shared/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Get in touch with Jake Baruch — Senior Creative Producer based in San Francisco.',
+  openGraph: {
+    title: 'Contact — Jake Baruch',
+    description: 'Get in touch with Jake Baruch — Senior Creative Producer based in San Francisco.',
+  },
 }
 
 export default async function ContactPage() {

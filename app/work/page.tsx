@@ -9,6 +9,10 @@ import ScrollReveal from '@/components/shared/ScrollReveal'
 export const metadata: Metadata = {
   title: 'Work',
   description: 'Selected projects across product launches, broadcast, immersive experiences, and more.',
+  openGraph: {
+    title: 'Work — Jake Baruch',
+    description: 'Selected projects across product launches, broadcast, immersive experiences, and more.',
+  },
 }
 
 interface Project {

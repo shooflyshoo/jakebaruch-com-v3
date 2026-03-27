@@ -22,17 +22,17 @@ export default function PageTransition() {
     const overlay = overlayRef.current
     const tl = gsap.timeline()
 
-    // Slide overlay in from bottom, then out to top
-    tl.set(overlay, { y: '100%' })
+    // Brief opacity pulse to smooth the content swap
+    tl.set(overlay, { opacity: 0 })
       .to(overlay, {
-        y: '0%',
-        duration: DURATION.pageTransition * 0.5,
-        ease: EASE.smoothInOut,
+        opacity: 0.4,
+        duration: 0.2,
+        ease: 'power2.in',
       })
       .to(overlay, {
-        y: '-100%',
-        duration: DURATION.pageTransition * 0.5,
-        ease: EASE.smoothInOut,
+        opacity: 0,
+        duration: 0.35,
+        ease: 'power2.out',
       })
 
     return () => {
@@ -43,7 +43,7 @@ export default function PageTransition() {
   return (
     <div
       ref={overlayRef}
-      className="pointer-events-none fixed inset-0 z-[9000] translate-y-full bg-bg-elevated"
+      className="pointer-events-none fixed inset-0 z-[9000] opacity-0 bg-bg-primary"
       aria-hidden="true"
     />
   )

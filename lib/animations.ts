@@ -10,7 +10,7 @@ export const DURATION = {
   fast: 0.4,
   normal: 0.8,
   slow: 1.2,
-  pageTransition: 1.0,
+  pageTransition: 0.55,
 } as const
 
 export function prefersReducedMotion(): boolean {
