@@ -50,6 +50,12 @@ body {
   border-radius: 2px;
 }
 
+/* Scroll indicator animation */
+@keyframes scroll-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
 /* Marquee animations */
 @keyframes marquee {
   0% { transform: translateX(0); }
@@ -61,6 +67,7 @@ body {
 }
 
 @theme inline {
+  --animate-scroll-line: scroll-line 2s ease-in-out infinite;
   --animate-marquee: marquee 30s linear infinite;
   --animate-marquee-reverse: marquee-reverse 35s linear infinite;
 }

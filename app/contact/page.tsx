@@ -44,8 +44,7 @@ export default async function ContactPage() {
         </p>
 
         <p className="mt-4 font-body text-[length:var(--text-sm)] leading-relaxed text-text-tertiary max-w-md mx-auto">
-          Open to creative production engagements — product launches, broadcast,
-          immersive experiences, and brand campaigns.
+          Looking for a producer for your next launch, film, or brand moment? Let&rsquo;s talk.
         </p>
 
         {/* Social links */}

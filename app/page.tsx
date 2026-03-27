@@ -24,8 +24,8 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedProjects projects={projects} />
       <Marquee items={settings?.marqueeItems ?? []} />
+      <FeaturedProjects projects={projects} />
       <AboutPreview headline={about?.headline} />
     </>
   )

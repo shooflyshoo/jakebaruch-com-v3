@@ -49,7 +49,7 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
   if (!projects || projects.length === 0) return null
 
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-[clamp(80px,10vh,160px)] md:px-10">
+    <section className="mx-auto max-w-[1440px] px-6 pt-[clamp(40px,5vh,80px)] pb-[clamp(80px,10vh,160px)] md:px-10">
       <div
         ref={gridRef}
         className="grid grid-cols-1 gap-[clamp(16px,2vw,32px)] md:grid-cols-12"
@@ -96,6 +96,11 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
                       </span>
                     )}
                   </p>
+                  {isLarge && project.tagline && (
+                    <p className="mt-1 font-body text-[length:var(--text-xs)] leading-relaxed text-text-tertiary line-clamp-2">
+                      {project.tagline}
+                    </p>
+                  )}
                 </div>
               </article>
             </Link>

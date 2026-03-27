@@ -13,11 +13,11 @@ export default function AboutPreview({ headline }: AboutPreviewProps) {
           About
         </p>
         <h2 className="mt-4 font-display text-[length:var(--text-2xl)] leading-[1.1] text-text-primary">
-          {headline || 'Creative Producer'}
+          {headline || 'Launches, Films, Brand Systems'}
         </h2>
         <p className="mt-6 font-body text-[length:var(--text-base)] leading-relaxed text-text-secondary">
-          Senior Creative Producer with ~15 years of experience across OpenAI,
-          Apple, Twitter, Chime, Yahoo, and Young&nbsp;&amp;&nbsp;Rubicam.
+          ~15 years producing flagship campaigns and high-visibility brand moments
+          for OpenAI, Apple, Twitter, Chime, Yahoo, and Young&nbsp;&amp;&nbsp;Rubicam.
         </p>
         <div className="mt-8">
           <Link
