@@ -6,7 +6,9 @@ import { projectBySlugQuery, workProjectsByTierQuery } from '@/sanity/lib/querie
 import ProjectHero from '@/components/work/ProjectHero'
 import ProjectContent from '@/components/work/ProjectContent'
 import ProjectGallery from '@/components/work/ProjectGallery'
+import ProjectCredits from '@/components/work/ProjectCredits'
 import ProjectNav from '@/components/work/ProjectNav'
+import SubProjectSections from '@/components/work/SubProjectSections'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -53,6 +55,12 @@ export default async function ProjectPage({ params }: Props) {
 
   if (!project) notFound()
 
+  // Detect consolidated projects: description has h3 blocks AND gallery has sectioned items
+  const descBlocks = Array.isArray(project.description) ? project.description : []
+  const hasH3 = descBlocks.some((b: { style?: string }) => b.style === 'h3')
+  const hasSections = project.gallery?.some((g: { section?: string }) => g.section)
+  const isConsolidated = hasH3 && hasSections
+
   return (
     <article className="pt-0">
       <ProjectHero
@@ -72,8 +80,14 @@ export default async function ProjectPage({ params }: Props) {
         externalLinks={project.externalLinks}
         externalUrl={project.externalUrl}
         credits={project.credits}
+        hideDescription={isConsolidated}
       />
-      <ProjectGallery items={project.gallery} />
+      {isConsolidated ? (
+        <SubProjectSections description={descBlocks} gallery={project.gallery || []} />
+      ) : (
+        <ProjectGallery items={project.gallery} />
+      )}
+      <ProjectCredits credits={project.credits} />
       <ProjectNav
         prevProject={project.prevProject}
         nextProject={project.nextProject}

@@ -12,6 +12,8 @@ interface ProjectContentProps {
   externalLinks?: Array<{ label: string; url: string }>
   externalUrl?: string
   credits?: Array<{ role: string; name: string }>
+  /** Hide description (rendered separately by SubProjectSections for consolidated pages) */
+  hideDescription?: boolean
 }
 
 export default function ProjectContent({
@@ -25,6 +27,7 @@ export default function ProjectContent({
   externalLinks,
   externalUrl,
   credits,
+  hideDescription = false,
 }: ProjectContentProps) {
   const links = externalLinks && externalLinks.length > 0
     ? externalLinks
@@ -45,7 +48,7 @@ export default function ProjectContent({
               {tagline}
             </p>
           )}
-          {description ? (
+          {!hideDescription && description ? (
             <div className="mt-10">
               <PortableText value={description} />
             </div>
@@ -126,26 +129,6 @@ export default function ProjectContent({
         </aside>
       </div>
 
-      {/* Credits */}
-      {credits && credits.length > 0 && (
-        <div className="mt-16 border-t border-border pt-8">
-          <p className="mb-4 font-body text-[length:var(--text-xs)] uppercase tracking-widest text-text-tertiary">
-            Credits
-          </p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {credits.map((credit, i) => (
-              <div key={i}>
-                <p className="font-body text-[length:var(--text-xs)] text-text-tertiary">
-                  {credit.role}
-                </p>
-                <p className="font-body text-[length:var(--text-sm)] text-text-primary">
-                  {credit.name}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </ScrollReveal>
   )
 }

@@ -78,13 +78,11 @@ async function uploadImageUrl(
 // ── Categories ─────────────────────────────────────────────────────────────
 
 const CATEGORIES = [
-  { title: 'Immersive & Emerging Tech', slug: 'immersive-emerging-tech' },
-  { title: 'Experiential & Live', slug: 'experiential-live' },
-  { title: 'Launches & Campaign Systems', slug: 'launches-campaign-systems' },
-  { title: 'Web & Product Interactive', slug: 'web-product-interactive' },
-  { title: 'Broadcast & Film Video', slug: 'broadcast-film-video' },
-  { title: 'Social & Brand Platforms', slug: 'social-brand-platforms' },
-  { title: 'OOH', slug: 'ooh' },
+  { title: 'Brand Broadcast & OOH', slug: 'brand-broadcast-ooh' },
+  { title: 'Product Launches', slug: 'product-launches' },
+  { title: 'Immersive & Web', slug: 'immersive-web' },
+  { title: 'Social Campaigns', slug: 'social-campaigns' },
+  { title: 'Experiential Activations', slug: 'experiential-activations' },
 ] as const
 
 function categoryId(slug: string): string {

@@ -19,6 +19,8 @@ interface Project {
   thumbnail?: { asset: { _ref: string } }
   heroImage?: { asset: { _ref: string } }
   heroVideoFileUrl?: string
+  previewStart?: number
+  previewEnd?: number
   categories?: Array<{ _id: string; title: string }>
 }
 
@@ -52,29 +54,31 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
     <section className="mx-auto max-w-[1440px] px-6 pt-[clamp(40px,5vh,80px)] pb-[clamp(80px,10vh,160px)] md:px-10">
       <div
         ref={gridRef}
-        className="grid grid-cols-1 gap-[clamp(16px,2vw,32px)] md:grid-cols-12"
+        className="grid grid-cols-1 gap-[clamp(16px,2vw,32px)] sm:grid-cols-2"
       >
-        {projects.map((project, i) => {
+        {projects.map((project) => {
           const image = project.thumbnail || project.heroImage
-          const isLarge = i % 3 === 0
-          const colSpan = isLarge ? 'md:col-span-8' : 'md:col-span-4'
 
           return (
             <Link
               key={project._id}
               href={`/work/${project.slug.current}`}
-              className={`project-card group ${colSpan}`}
+              className="project-card group"
               data-cursor="project"
             >
               <article>
-                <VideoPreviewCard videoFileUrl={project.heroVideoFileUrl}>
+                <VideoPreviewCard
+                  videoFileUrl={project.heroVideoFileUrl}
+                  previewStart={project.previewStart}
+                  previewEnd={project.previewEnd}
+                >
                   {image?.asset && (
                     <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-bg-elevated">
                       <Image
                         src={urlFor(image).width(1200).auto('format').url()}
                         alt={project.title}
                         fill
-                        sizes={isLarge ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+                        sizes="(max-width: 640px) 100vw, 50vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -84,19 +88,13 @@ export default function FeaturedProjects({ projects }: { projects: Project[] }) 
                   )}
                 </VideoPreviewCard>
                 <div className="mt-4">
-                  <h3 className="font-display text-[length:var(--text-lg)] text-text-primary group-hover:text-accent transition-colors">
+                  <h3 className="font-display text-[length:var(--text-lg)] text-text-primary transition-colors group-hover:text-accent">
                     {project.title}
                   </h3>
                   <p className="mt-1 font-body text-[length:var(--text-sm)] text-text-secondary">
                     {project.client}
-                    {project.categories && project.categories.length > 0 && (
-                      <span className="text-text-tertiary">
-                        {' — '}
-                        {project.categories.map((c) => c.title).join(', ')}
-                      </span>
-                    )}
                   </p>
-                  {isLarge && project.tagline && (
+                  {project.tagline && (
                     <p className="mt-1 font-body text-[length:var(--text-xs)] leading-relaxed text-text-tertiary line-clamp-2">
                       {project.tagline}
                     </p>

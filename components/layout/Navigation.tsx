@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 import { EASE, prefersReducedMotion } from '@/lib/animations'
+import MagneticButton from '@/components/shared/MagneticButton'
 
 const NAV_ITEMS = [
   { label: 'Work', href: '/work' },
@@ -18,6 +19,7 @@ export default function Navigation() {
   const lastY = useRef(0)
   const overlayRef = useRef<HTMLDivElement>(null)
   const menuItemsRef = useRef<HTMLAnchorElement[]>([])
+  const hamburgerRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
 
   // Close menu on route change
@@ -95,15 +97,41 @@ export default function Navigation() {
     }
   }, [menuOpen])
 
-  // Close on Escape
+  // Focus trap + Escape to close
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === 'Escape' && menuOpen) {
         setMenuOpen(false)
+        hamburgerRef.current?.focus()
+        return
+      }
+      if (e.key === 'Tab' && menuOpen) {
+        const focusable = [
+          ...menuItemsRef.current.filter(Boolean),
+          hamburgerRef.current,
+        ].filter(Boolean) as HTMLElement[]
+        if (focusable.length === 0) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
       }
     },
     [menuOpen],
   )
+
+  // Move focus into menu when it opens
+  useEffect(() => {
+    if (menuOpen && menuItemsRef.current[0]) {
+      const timer = setTimeout(() => menuItemsRef.current[0]?.focus(), 350)
+      return () => clearTimeout(timer)
+    }
+  }, [menuOpen])
 
   return (
     <>
@@ -164,18 +192,21 @@ export default function Navigation() {
           <ul className="hidden items-center gap-8 md:flex" role="list">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="font-body text-sm uppercase tracking-widest text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] transition-colors hover:text-accent"
-                >
-                  {item.label}
-                </Link>
+                <MagneticButton as="div" className="inline-block" strength={0.3}>
+                  <Link
+                    href={item.href}
+                    className="font-body text-sm uppercase tracking-widest text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] transition-colors hover:text-accent"
+                  >
+                    {item.label}
+                  </Link>
+                </MagneticButton>
               </li>
             ))}
           </ul>
 
           {/* Mobile hamburger */}
           <button
+            ref={hamburgerRef}
             className="relative z-[60] flex h-10 w-10 items-center justify-center md:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}

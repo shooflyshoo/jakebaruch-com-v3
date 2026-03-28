@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
-import { workProjectsByTierQuery, categoriesQuery } from '@/sanity/lib/queries'
+import { workProjectsByTierQuery } from '@/sanity/lib/queries'
 import FilterableGrid from '@/components/work/FilterableGrid'
 import ProjectCard from '@/components/work/ProjectCard'
 import ArchiveToggle from '@/components/work/ArchiveToggle'
@@ -29,20 +29,13 @@ interface Project {
   categories?: Array<{ _id: string; title: string; slug: { current: string } }>
 }
 
-interface Category {
-  _id: string
-  title: string
-  slug: { current: string }
-}
-
 export default async function WorkPage() {
-  const [projects, categories]: [Project[], Category[]] = await Promise.all([
-    client.fetch(workProjectsByTierQuery),
-    client.fetch(categoriesQuery),
-  ])
+  const projects: Project[] = await client.fetch(workProjectsByTierQuery)
 
   const mainProjects = projects.filter((p) => p.tier === 1 || p.tier === 2)
-  const archiveProjects = projects.filter((p) => p.tier === 3)
+  const archiveProjects = projects
+    .filter((p) => p.tier === 3)
+    .sort((a, b) => (b.year || '').localeCompare(a.year || ''))
 
   return (
     <div className="pt-32 pb-[clamp(80px,10vh,160px)]">
@@ -52,10 +45,10 @@ export default async function WorkPage() {
           Work
         </h1>
 
-        <FilterableGrid projects={mainProjects} categories={categories} />
+        <FilterableGrid projects={mainProjects} />
       </div>
 
-      {/* Archive: Tier 3 */}
+      {/* Archive: Tier 3, sorted by year descending */}
       {archiveProjects.length > 0 && (
         <div className="mx-auto mt-20 max-w-[1440px] px-6 md:px-10">
           <div className="border-t border-border pt-8">
@@ -74,7 +67,6 @@ export default async function WorkPage() {
                       year={project.year}
                       thumbnail={project.thumbnail}
                       categories={project.categories}
-                      tier={project.tier}
                       heroVideoFileUrl={project.heroVideoFileUrl}
                     />
                   ))}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState, useCallback } from 'react'
+import VideoControls from '@/components/shared/VideoControls'
 
 interface GalleryVideoProps {
   src: string
@@ -11,11 +12,12 @@ interface GalleryVideoProps {
 /**
  * Smart gallery video player:
  * - Short videos (≤30s, like Flash banner loops): autoplay muted + loop
- * - Longer videos (like AlwaysProud shorts): click-to-play with controls
- * Detects duration on metadata load.
+ * - Longer videos (like AlwaysProud shorts): paused at poster, muted
+ * All videos get custom fade-on-idle controls.
  */
 export default function GalleryVideo({ src, caption, poster }: GalleryVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const [isShort, setIsShort] = useState<boolean | null>(null)
 
   const handleMetadata = useCallback(() => {
@@ -32,17 +34,21 @@ export default function GalleryVideo({ src, caption, poster }: GalleryVideoProps
 
   return (
     <figure className={isShort === false ? '' : 'mx-auto'}>
-      <div className="relative overflow-hidden rounded-sm bg-bg-elevated shadow-md shadow-black/20">
+      <div
+        ref={containerRef}
+        className="relative overflow-hidden rounded-sm bg-bg-elevated shadow-md shadow-black/20"
+      >
         <video
           ref={videoRef}
           src={src}
           poster={poster}
-          controls={isShort === false}
+          muted
           playsInline
           preload="metadata"
           onLoadedMetadata={handleMetadata}
           className="w-full h-auto"
         />
+        <VideoControls videoRef={videoRef} containerRef={containerRef} />
       </div>
       {caption && (
         <figcaption className="mt-2 text-center font-body text-[length:var(--text-xs)] text-text-tertiary">

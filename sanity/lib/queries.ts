@@ -32,6 +32,8 @@ export const homeFeaturedProjectsQuery = groq`
     heroImage,
     heroVideoUrl,
     "heroVideoFileUrl": heroVideo.asset->url,
+    previewStart,
+    previewEnd,
     tier,
     categories[]-> {
       _id,
@@ -53,6 +55,8 @@ export const workProjectsByTierQuery = groq`
     thumbnail,
     heroVideoUrl,
     "heroVideoFileUrl": heroVideo.asset->url,
+    previewStart,
+    previewEnd,
     tier,
     sortOrder,
     categories[]-> {
@@ -86,7 +90,11 @@ export const projectBySlugQuery = groq`
       video {
         asset->{ url }
       },
+      audio {
+        asset->{ url }
+      },
       videoUrl,
+      section,
       alt,
       caption
     },

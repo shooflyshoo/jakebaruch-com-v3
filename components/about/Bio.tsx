@@ -36,15 +36,20 @@ export default function Bio({ headline, bio, portrait }: BioProps) {
         </ScrollReveal>
 
         {/* Portrait side */}
-        <div>
+        <div className="mx-auto w-full max-w-md lg:ml-auto lg:mr-0">
           {portrait?.asset ? (
-            <ParallaxImage
-              src={urlFor(portrait).width(800).auto('format').url()}
-              alt="Jake Baruch"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="relative aspect-[3/4] rounded-sm bg-bg-elevated"
-              intensity={25}
-            />
+            <figure>
+              <ParallaxImage
+                src={urlFor(portrait).width(1200).auto('format').url()}
+                alt="Jake Baruch"
+                sizes="(max-width: 1024px) 80vw, 400px"
+                className="relative aspect-[3/4] rounded-sm bg-bg-elevated"
+                intensity={25}
+              />
+              <figcaption className="mt-3 font-body text-[length:var(--text-xs)] leading-relaxed text-text-tertiary italic">
+                Adventuring in Iceland with my camera and a hopeful smile, trying to capture a glimpse of the Aurora Borealis (we didn&rsquo;t)
+              </figcaption>
+            </figure>
           ) : (
             <div className="aspect-[3/4] rounded-sm bg-bg-elevated" />
           )}

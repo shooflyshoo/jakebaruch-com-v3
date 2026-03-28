@@ -8,7 +8,7 @@ import { EASE, DURATION, prefersReducedMotion, isTouchDevice } from '@/lib/anima
 interface MagneticButtonProps {
   children: React.ReactNode
   className?: string
-  as?: 'button' | 'a'
+  as?: 'button' | 'a' | 'div'
   href?: string
   target?: string
   rel?: string

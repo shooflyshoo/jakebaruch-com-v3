@@ -64,6 +64,18 @@ export default defineType({
         'External video embed URL. Takes priority over uploaded heroVideo and heroImage.',
     }),
     defineField({
+      name: 'previewStart',
+      title: 'Hover Preview Start (seconds)',
+      type: 'number',
+      description: 'Start time for the hover video loop on grid cards. Leave empty to start from 0.',
+    }),
+    defineField({
+      name: 'previewEnd',
+      title: 'Hover Preview End (seconds)',
+      type: 'number',
+      description: 'End time for the hover video loop. Leave empty to play to end.',
+    }),
+    defineField({
       name: 'thumbnail',
       title: 'Grid Thumbnail',
       type: 'image',

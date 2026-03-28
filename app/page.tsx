@@ -12,6 +12,16 @@ import AboutPreview from '@/components/home/AboutPreview'
 
 export const metadata: Metadata = {
   title: 'Jake Baruch — Creative Producer',
+  description: 'Senior Creative Producer for launches, films, and brand systems. Work across OpenAI, Apple, Twitter, Chime, Yahoo, and more.',
+  openGraph: {
+    title: 'Jake Baruch — Creative Producer',
+    description: 'Senior Creative Producer for launches, films, and brand systems. Work across OpenAI, Apple, Twitter, Chime, Yahoo, and more.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jake Baruch — Creative Producer',
+    description: 'Senior Creative Producer for launches, films, and brand systems. Work across OpenAI, Apple, Twitter, Chime, Yahoo, and more.',
+  },
 }
 
 export default async function HomePage() {

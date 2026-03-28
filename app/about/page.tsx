@@ -33,25 +33,19 @@ export default async function AboutPage() {
       <Experience entries={about?.experience} />
       <ClientList clients={about?.clients} />
 
-      {/* Resume links */}
-      <div className="mx-auto flex max-w-[1440px] flex-wrap gap-4 px-6 pb-[clamp(48px,6vh,96px)] md:px-10">
-        <Link
-          href="/resume"
-          className="inline-block rounded-full border border-accent px-8 py-3 font-body text-[length:var(--text-sm)] uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-bg-primary"
-        >
-          View Resume
-        </Link>
-        {resumeUrl && (
+      {/* Resume download */}
+      {resumeUrl && (
+        <div className="mx-auto flex max-w-[1440px] flex-wrap gap-4 px-6 pb-[clamp(48px,6vh,96px)] md:px-10">
           <Link
             href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-full border border-border px-8 py-3 font-body text-[length:var(--text-sm)] uppercase tracking-widest text-text-secondary transition-colors hover:border-text-secondary hover:text-text-primary"
+            className="inline-block rounded-full border border-accent px-8 py-3 font-body text-[length:var(--text-sm)] uppercase tracking-widest text-accent transition-colors hover:bg-accent hover:text-bg-primary"
           >
-            Download PDF
+            Download Resume
           </Link>
-        )}
-      </div>
+        </div>
+      )}
     </>
   )
 }

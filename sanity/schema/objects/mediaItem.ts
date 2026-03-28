@@ -13,6 +13,7 @@ export default defineType({
         list: [
           { title: 'Image', value: 'image' },
           { title: 'Video', value: 'video' },
+          { title: 'Audio', value: 'audio' },
         ],
       },
       initialValue: 'image',
@@ -36,6 +37,19 @@ export default defineType({
       title: 'Video URL (Vimeo/External)',
       type: 'url',
       hidden: ({ parent }) => parent?.mediaType !== 'video',
+    },
+    {
+      name: 'audio',
+      title: 'Audio File',
+      type: 'file',
+      options: { accept: 'audio/*' },
+      hidden: ({ parent }) => parent?.mediaType !== 'audio',
+    },
+    {
+      name: 'section',
+      title: 'Gallery Section',
+      type: 'string',
+      description: 'Group gallery items under a section heading (e.g., "Transit Domination", "Chevron Radio")',
     },
     {
       name: 'alt',

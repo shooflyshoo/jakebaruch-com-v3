@@ -10,9 +10,12 @@ interface ProjectCardProps {
   year?: string
   thumbnail?: { asset: { _ref: string } }
   categories?: Array<{ title: string }>
-  tier: number
+  /** Whether this card renders in the hero row (larger, wider aspect) */
+  isHero?: boolean
   /** Sanity CDN video URL for hover preview */
   heroVideoFileUrl?: string
+  previewStart?: number
+  previewEnd?: number
 }
 
 export default function ProjectCard({
@@ -22,23 +25,24 @@ export default function ProjectCard({
   year,
   thumbnail,
   categories,
-  tier,
+  isHero = false,
   heroVideoFileUrl,
+  previewStart,
+  previewEnd,
 }: ProjectCardProps) {
-  const isLarge = tier === 1
-  const aspect = isLarge ? 'aspect-[16/10]' : 'aspect-[4/3]'
+  const aspect = isHero ? 'aspect-[16/10]' : 'aspect-[4/3]'
 
   return (
     <Link href={`/work/${slug}`} className="group block" data-cursor="project">
       <article>
-        <VideoPreviewCard videoFileUrl={heroVideoFileUrl}>
+        <VideoPreviewCard videoFileUrl={heroVideoFileUrl} previewStart={previewStart} previewEnd={previewEnd}>
           {thumbnail?.asset ? (
             <div className={`relative ${aspect} overflow-hidden rounded-sm bg-bg-elevated`}>
               <Image
-                src={urlFor(thumbnail).width(isLarge ? 1200 : 800).auto('format').url()}
+                src={urlFor(thumbnail).width(isHero ? 1200 : 800).auto('format').url()}
                 alt={title}
                 fill
-                sizes={isLarge ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
+                sizes={isHero ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
