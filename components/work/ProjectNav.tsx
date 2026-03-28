@@ -34,7 +34,7 @@ export default function ProjectNav({ prevProject, nextProject }: ProjectNavProps
                   alt={prevProject.title}
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               </div>
             )}
@@ -67,7 +67,7 @@ export default function ProjectNav({ prevProject, nextProject }: ProjectNavProps
                   alt={nextProject.title}
                   fill
                   sizes="80px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               </div>
             )}

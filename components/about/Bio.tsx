@@ -2,6 +2,7 @@ import { urlFor } from '@/sanity/lib/image'
 import PortableText from '@/sanity/lib/portable-text'
 import ScrollReveal from '@/components/shared/ScrollReveal'
 import ParallaxImage from '@/components/shared/ParallaxImage'
+import SplitTextReveal from '@/components/shared/SplitTextReveal'
 
 interface BioProps {
   headline?: string
@@ -18,9 +19,15 @@ export default function Bio({ headline, bio, portrait }: BioProps) {
           <p className="font-body text-[length:var(--text-xs)] uppercase tracking-widest text-text-tertiary">
             About
           </p>
-          <h1 className="mt-4 font-display text-[length:var(--text-3xl)] leading-[1.1] text-text-primary">
-            {headline || 'Creative Producer'}
-          </h1>
+          <div className="mt-4">
+            <SplitTextReveal
+              as="h1"
+              splitType="lines"
+              className="font-display text-[length:var(--text-3xl)] leading-[1.1] text-text-primary"
+            >
+              {headline || 'Creative Producer'}
+            </SplitTextReveal>
+          </div>
           {bio ? (
             <div className="mt-8">
               <PortableText value={bio} />

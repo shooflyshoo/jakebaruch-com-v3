@@ -36,7 +36,7 @@ export default async function HomePage() {
       <Hero />
       <Marquee items={settings?.marqueeItems ?? []} />
       <FeaturedProjects projects={projects} />
-      <AboutPreview headline={about?.headline} />
+      <AboutPreview headline={about?.headline} portrait={about?.portrait} />
     </>
   )
 }

@@ -76,6 +76,14 @@ export default function Hero() {
       ref={containerRef}
       className="relative flex min-h-[70svh] flex-col items-center justify-center px-6 py-24"
     >
+      {/* Subtle radial gradient for depth */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          background: 'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(26,26,26,0.6) 0%, transparent 100%)',
+        }}
+      />
       <h1 className="font-display text-[length:var(--text-hero)] leading-[0.95] tracking-tight text-text-primary text-center">
         Jake Baruch
       </h1>

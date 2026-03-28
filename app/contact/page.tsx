@@ -4,6 +4,7 @@ import { client } from '@/sanity/lib/client'
 import { siteSettingsQuery } from '@/sanity/lib/queries'
 import CopyButton from '@/components/shared/CopyButton'
 import ScrollReveal from '@/components/shared/ScrollReveal'
+import MagneticButton from '@/components/shared/MagneticButton'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -51,15 +52,16 @@ export default async function ContactPage() {
         {socials.length > 0 && (
           <div className="mt-12 flex items-center justify-center gap-8">
             {socials.map((social: { platform: string; url: string }) => (
-              <Link
-                key={social.platform}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-body text-[length:var(--text-sm)] uppercase tracking-widest text-text-secondary transition-colors hover:text-accent"
-              >
-                {social.platform}
-              </Link>
+              <MagneticButton key={social.platform} as="div" className="inline-block" strength={0.3}>
+                <Link
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-body text-[length:var(--text-sm)] uppercase tracking-widest text-text-secondary transition-colors hover:text-accent"
+                >
+                  {social.platform}
+                </Link>
+              </MagneticButton>
             ))}
           </div>
         )}
