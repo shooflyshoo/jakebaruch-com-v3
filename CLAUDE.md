@@ -1,1 +1,9 @@
-- **Current Milestone**: Phase 5 (Polish) ONLY. Focus on Metadata, Accessibility, and Responsive Layouts.
+- **Project**: Portfolio V3 — ground-up rethink of jakebaruch.com
+- **Current Phase**: Phase 1 (Strategic Discovery) — audit complete, plan revision next
+- **Plan file**: `/Users/jb/Documents/# Portfolio V3 — Master Plan (Final Draft) — v4 Plan 4426 (2am…/# Portfolio V3 — Master Plan (Final Draft) — v4 Plan 4426 (2am….md`
+- **Audit docs**: `audit/SANITY-CONTENT-INVENTORY.md`, `audit/V1-AUDIT-FINDINGS.md`, `audit/SESSION-STATUS.md`
+- **Sanity**: project `p6gufmcp`, dataset `production`
+- **V1 live**: https://jakebaruch-com.vercel.app/
+- **Cargo live**: https://jakebaruch.com/
+- **Stack**: Next.js 16 + Sanity v3 + GSAP 3 + Tailwind v4 + Lenis + Three.js (if prototypes pass)
+- **V1 repo** (reference only, don't modify): `/Users/jb/Documents/ClaudeProjects/jakebaruch-com/`
